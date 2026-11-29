@@ -1,7 +1,7 @@
 ---
 title: 安卓如何使用Tyranor游玩Galgame
 published: 2026-11-20
-updated: 2026-11-21
+updated: 2026-11-29
 description: 本文介绍了如何在安卓上快速游玩Galgame以及常用资源的分享，同时还说明了什么是Krkr2与Ons，这是适用于萌新的基础教程项文章
 image: ""
 tags: [教程, 软件,安卓,资源,入门,指南]
@@ -17,9 +17,9 @@ draft: false
 
 >Tyranor是安卓上的Galgame模拟器，现已支持基于Ons/Krkr2引擎的游戏。基本大众些的Galgame基本都可以运行。
 
-![TyranorLogo](https://img.jbzj.com/do/uploads/litimg/260922/37-1790059843.png)<br>
+![TyranorLogo](https://img.downkuai.com/logo/20230320/6edcbafbbeb8b9a6afb75750049ca856.png)<br>
 
-![Telegram Update Log](/LimePan/androidGalgame/tg_ty.webp)<br>
+![Telegram Update Log](https://sudachi.top/LimePan/androidGalgame/tg_ty.webp)<br>
 
 这里给一下官方的Telegram频道，有兴趣的同学可以加入并支持开发者。
 
@@ -41,7 +41,7 @@ https://lime.lanzout.com/ieuyZ3hysbgf
 
 安装之后使用`MT管理器`打开压缩包，然后选择安装包安装即可。
 
-![h2 install](/LimePan/androidGalgame/install_ty.webp)<br>
+![h2 install](https://sudachi.top/LimePan/androidGalgame/install_ty.webp)<br>
 
 ## Tyranor-Next
 
@@ -63,6 +63,17 @@ Galgame资源你可以从很多地方获取，接下来我会提供些你可能�
 
 > [!INFO] INFO
 > 视频中有许多内容没有提到，一个是因为平台敏感缘故，还有原因是Galgame无需太过出圈，只留给真正感兴趣的同学。
+
+### SearchGal · Gal资源聚合搜索工具
+
+>能够实时聚合超过32个主流Gal资源平台以及2个以上的Galgame补丁站的信息
+
+---
+
+真红小站
+https://www.searchgal.top/
+
+---
 
 ### GalSites
 

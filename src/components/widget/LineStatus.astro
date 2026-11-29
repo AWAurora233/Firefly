@@ -3,14 +3,26 @@
     <span>📡 线路状态</span>
   </div>
   <div class="lsw-grid">
-    <div class="lsw-item">
+    <a
+      class="lsw-item"
+      href="https://www.free-blog-xiaoyuer.ccwu.cc"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="EdgeOne 线路"
+    >
       <div class="lsw-label">EdgeOne</div>
       <div class="lsw-ping" id="ping-edgeone">测速中...</div>
-    </div>
-    <div class="lsw-item">
+    </a>
+    <a
+      class="lsw-item"
+      href="https://blog.xiaoyuer.us.ci"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Cloudflare 线路"
+    >
       <div class="lsw-label">Cloudflare</div>
       <div class="lsw-ping" id="ping-cf">测速中...</div>
-    </div>
+    </a>
   </div>
 </div>
 
@@ -42,6 +54,24 @@
     background: var(--btn-bg, rgba(0, 0, 0, 0.1));
     padding: 10px;
     border-radius: 8px;
+    /* 链接基础重置 */
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .lsw-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: var(--btn-bg-hover, rgba(0, 0, 0, 0.18));
+  }
+  .lsw-item:active {
+    transform: translateY(0);
+  }
+  .lsw-item:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
   }
   .lsw-label {
     font-size: 0.75rem;
