@@ -13,7 +13,7 @@ draft: false
 > [!NOTE] 本站域名
 > 主站(托管在cloudflare)：https://blog.xiaoyuer.us.ci
 >
-> 备用临时域名(托管在edgeone):https://www.free-blog-xiaoyuer.ccwu.cc
+> 备用域名(托管在edgeone): https://www.xiaoyuerblog.de5.net
 
 > [!CAUTION] 注意
 > **除非您已充分阅读、完全理解并接受[服务政策](./terms-of-service.md)所有条款，否则您无权使用本站服务。您访问、浏览、评论或以其他任何方式使用本站服务，即视为您已阅读并同意受[服务政策](./terms-of-service.md)约束。**
@@ -39,7 +39,7 @@ draft: false
 
 制定[服务政策（暂行版）](./terms-of-service.md)
 
-备用临时域名(托管在edgeone):https://www.free-blog-xiaoyuer.ccwu.cc/
+备用域名(托管在edgeone): https://www.xiaoyuerblog.de5.net
 
 ### 2026/10/01
 博客部署上了cloudflare！，**中国大陆境内部分地区可能无法直接访问。**

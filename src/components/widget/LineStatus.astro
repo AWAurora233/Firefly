@@ -5,7 +5,7 @@
   <div class="lsw-grid">
     <a
       class="lsw-item"
-      href="https://www.free-blog-xiaoyuer.ccwu.cc"
+      href="https://www.xiaoyuerblog.de5.net"
       target="_blank"
       rel="noopener noreferrer"
       title="EdgeOne 线路"
@@ -92,45 +92,69 @@
     window.__lineStatusInit = true;
 
     /**
-     * 用 fetch 测速，比 new Image() 加载 txt 更可靠
-     * @param {string} url    测速目标（建议为小体积、允许 CORS 的资源）
+     * 用 Image 对象测速，不会触发浏览器的跨域（CORS）限制
+     * @param {string} url    测速目标
      * @param {string} elId   显示延迟的元素 id
      * @param {number} timeoutMs 超时时间
      */
-    async function measureLatency(url, elId, timeoutMs = 5000) {
+    function measureLatency(url, elId, timeoutMs = 5000) {
       const el = document.getElementById(elId);
       if (!el) return;
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const start = performance.now();
+      const img = new Image();
+      let isFinished = false;
 
-      try {
-        const start = performance.now();
-        // cache: 'no-store' 让浏览器不复用缓存，但不会像随机参数那样污染 CDN 缓存键
-        await fetch(url, {
-          method: 'GET',
-          mode: 'cors',
-          cache: 'no-store',
-          signal: controller.signal,
-        });
+      // 防止图片一直挂着导致内存泄漏
+      const cleanup = () => {
+        img.onload = null;
+        img.onerror = null;
+      };
+
+      // 超时处理
+      const timer = setTimeout(() => {
+        if (isFinished) return;
+        isFinished = true;
+        cleanup();
+        el.textContent = '超时';
+        el.style.color = '#ef4444';
+        img.src = ''; // 强制中断图片加载请求
+      }, timeoutMs);
+
+      // 加载成功
+      img.onload = () => {
+        if (isFinished) return;
+        isFinished = true;
+        clearTimeout(timer);
+        cleanup();
         const ping = Math.round(performance.now() - start);
         el.textContent = ping + 'ms';
+        // 超过 800ms 显示黄色警告，否则绿色
         el.style.color = ping > 800 ? '#f59e0b' : '#10b981';
-      } catch (err) {
-        // AbortError 表示超时，其他错误为网络/跨域问题
-        el.textContent = err.name === 'AbortError' ? '超时' : '失败';
-        el.style.color = '#ef4444';
-      } finally {
+      };
+
+      // 加载失败（DNS解析失败、断网、403拦截等）
+      img.onerror = () => {
+        if (isFinished) return;
+        isFinished = true;
         clearTimeout(timer);
-      }
+        cleanup();
+        el.textContent = '失败';
+        el.style.color = '#ef4444';
+      };
+
+      // 加上随机参数，强制绕过浏览器缓存和 CDN 缓存，确保是真实请求的耗时
+      const cacheBuster = (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+      img.src = url + cacheBuster;
     }
 
     window.addEventListener('load', () => {
-      // ⚠️ 替换成你自己的两个域名下的小体积测速资源
-      // 建议：1x1 图片、或返回 204 的轻量端点，且服务端需允许 CORS
-      const edgeoneUrl = 'https://www.free-blog-xiaoyuer.ccwu.cc/16e276a105184dba8f73d260f4cdd3e6.txt';
+      // Image 对象不管文件里是什么内容，只要能下载就视为成功。
+      // 如果想更极致稳定，以后可以替换为两张 1x1 像素的 png 图片链接。
+      const edgeoneUrl = 'https://www.xiaoyuerblog.de5.net/16e276a105184dba8f73d260f4cdd3e6.txt';
       const cfUrl = 'https://blog.xiaoyuer.us.ci/16e276a105184dba8f73d260f4cdd3e6.txt';
 
+      // 延迟 500ms 执行，避免和网页首屏加载争抢网络带宽，保证测速准确
       setTimeout(() => {
         measureLatency(edgeoneUrl, 'ping-edgeone');
         measureLatency(cfUrl, 'ping-cf');

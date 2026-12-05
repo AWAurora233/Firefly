@@ -390,7 +390,9 @@ LocalStorage 中的数据仅存在于您的设备浏览器中，且始终由您�
 
 # AIGC 使用说明
 
-![(/assets/images/article-images/2026/IIIA2.png)](https://github.com/EyKettle/IIIA)
+![](/assets/images/article-images/2026/IIIA2.png)
+
+原仓库：https://github.com/EyKettle/IIIA
 
 这是一个总体评价，不代表具体文章的 AI 使用情况。
 
