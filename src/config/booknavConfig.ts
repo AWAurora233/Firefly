@@ -196,8 +196,8 @@ export const booknavConfig: BooknavGroup[] = [
 			},
 			{
 				title: "电教委员指南",
-				url: "https://cnel.smart-teach.cn/",
-				desc: "做一名优秀的电教委员",
+				url: "https://www.cnel.top/",
+				desc: "CNEL 收集、审核并组织真实的设备运维与协作经验，帮助每一届电教委员更快上手。",
 				weight: 7,
 			},
 			{
@@ -205,6 +205,12 @@ export const booknavConfig: BooknavGroup[] = [
 				url: "https://www.okteam.cn/",
 				desc: "一个专注于 PPT OS 作品创作与分享的团队，致力于创作高质量作品，并为创作者提供优质的创作与交流服务",
 				weight: 8,
+			},
+			{
+				title: "Hello Nav!",
+				url: "https://hello-nav.github.io/",
+				desc: "hello-nav 是一个开源导航栏项目，旨在为开发者提供一个简洁、易用且功能强大的导航栏解决方案",
+				weight: 9,
 			},
 		],
 	},

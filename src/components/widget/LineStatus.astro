@@ -3,23 +3,11 @@
     <span>📡 线路状态</span>
   </div>
   <div class="lsw-grid">
-    <a
-      class="lsw-item"
-      href="https://www.xiaoyuerblog.de5.net"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="EdgeOne 线路"
-    >
+    <a class="lsw-item" href="https://www.xiaoyuerblog.de5.net" target="_blank" rel="noopener noreferrer">
       <div class="lsw-label">EdgeOne</div>
       <div class="lsw-ping" id="ping-edgeone">测速中...</div>
     </a>
-    <a
-      class="lsw-item"
-      href="https://blog.xiaoyuer.us.ci"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="Cloudflare 线路"
-    >
+    <a class="lsw-item" href="https://blog.xiaoyuer.us.ci" target="_blank" rel="noopener noreferrer">
       <div class="lsw-label">Cloudflare</div>
       <div class="lsw-ping" id="ping-cf">测速中...</div>
     </a>
@@ -27,134 +15,94 @@
 </div>
 
 <style is:global>
-  /* 使用 lsw- 前缀，避免与 Firefly 主题全局样式冲突 */
-  .line-status-widget {
-    background: var(--card-bg, rgba(255, 255, 255, 0.05));
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
-    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-  }
-  .lsw-title {
-    font-size: 0.9rem;
-    font-weight: bold;
-    margin-bottom: 12px;
-    color: var(--text-color, #666);
-    display: flex;
-    align-items: center;
-  }
-  .lsw-grid {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .lsw-item {
-    flex: 1;
-    text-align: center;
-    background: var(--btn-bg, rgba(0, 0, 0, 0.1));
-    padding: 10px;
-    border-radius: 8px;
-    /* 链接基础重置 */
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  }
-  .lsw-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    background: var(--btn-bg-hover, rgba(0, 0, 0, 0.18));
-  }
-  .lsw-item:active {
-    transform: translateY(0);
-  }
-  .lsw-item:focus-visible {
-    outline: 2px solid #10b981;
-    outline-offset: 2px;
-  }
-  .lsw-label {
-    font-size: 0.75rem;
-    color: var(--text-color-secondary, #888);
-    margin-bottom: 6px;
-  }
-  .lsw-ping {
-    font-size: 0.95rem;
-    font-weight: bold;
-    color: #10b981;
-  }
+  .line-status-widget { background: var(--card-bg, rgba(255, 255, 255, 0.05)); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1)); }
+  .lsw-title { font-size: 0.9rem; font-weight: bold; margin-bottom: 12px; color: var(--text-color, #666); display: flex; align-items: center; }
+  .lsw-grid { display: flex; justify-content: space-between; gap: 12px; }
+  .lsw-item { flex: 1; text-align: center; background: var(--btn-bg, rgba(0, 0, 0, 0.1)); padding: 10px; border-radius: 8px; display: block; text-decoration: none; color: inherit; transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+  .lsw-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); background: var(--btn-bg-hover, rgba(0, 0, 0, 0.18)); }
+  .lsw-label { font-size: 0.75rem; color: var(--text-color-secondary, #888); margin-bottom: 6px; }
+  .lsw-ping { font-size: 0.95rem; font-weight: bold; color: #10b981; }
 </style>
 
 <script is:inline>
   (function () {
-    // 防重复定义：组件若被多次实例化，只初始化一次
     if (window.__lineStatusInit) return;
     window.__lineStatusInit = true;
 
-    /**
-     * 用 Image 对象测速，不会触发浏览器的跨域（CORS）限制
-     * @param {string} url    测速目标
-     * @param {string} elId   显示延迟的元素 id
-     * @param {number} timeoutMs 超时时间
-     */
-    function measureLatency(url, elId, timeoutMs = 5000) {
+    // 核心测速函数：优先尝试 fetch，如果 CORS 报错，则降级用 Image 测速
+    async function measureLatency(url, elId, timeoutMs = 5000) {
       const el = document.getElementById(elId);
       if (!el) return;
-
+      
       const start = performance.now();
-      const img = new Image();
-      let isFinished = false;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const cacheBuster = (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+      const targetUrl = url + cacheBuster;
 
-      // 防止图片一直挂着导致内存泄漏
-      const cleanup = () => {
-        img.onload = null;
-        img.onerror = null;
-      };
-
-      // 超时处理
-      const timer = setTimeout(() => {
-        if (isFinished) return;
-        isFinished = true;
-        cleanup();
-        el.textContent = '超时';
-        el.style.color = '#ef4444';
-        img.src = ''; // 强制中断图片加载请求
-      }, timeoutMs);
-
-      // 加载成功
-      img.onload = () => {
-        if (isFinished) return;
-        isFinished = true;
+      try {
+        const response = await fetch(targetUrl, {
+          method: 'GET',
+          mode: 'cors',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        
+        // 如果是 403, 404 等错误状态，手动抛出异常
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        
         clearTimeout(timer);
-        cleanup();
         const ping = Math.round(performance.now() - start);
         el.textContent = ping + 'ms';
-        // 超过 800ms 显示黄色警告，否则绿色
         el.style.color = ping > 800 ? '#f59e0b' : '#10b981';
-      };
-
-      // 加载失败（DNS解析失败、断网、403拦截等）
-      img.onerror = () => {
-        if (isFinished) return;
-        isFinished = true;
+      } catch (err) {
         clearTimeout(timer);
-        cleanup();
-        el.textContent = '失败';
-        el.style.color = '#ef4444';
-      };
+        
+        // 如果报错是跨域 (TypeError) 或者超时，尝试用 Image 兜底
+        if (err.name === 'AbortError') {
+          el.textContent = '超时';
+          el.style.color = '#ef4444';
+        } else {
+          // 看看是不是网络层被拦截，如果是，用 Image 再试一次
+          const imgStart = performance.now();
+          const img = new Image();
+          let isResolved = false;
+          
+          const imgTimer = setTimeout(() => {
+            if (isResolved) return;
+            isResolved = true;
+            img.src = '';
+            el.textContent = err.message.includes('Failed') ? '跨域拦截' : '失败';
+            el.style.color = '#ef4444';
+          }, timeoutMs);
 
-      // 加上随机参数，强制绕过浏览器缓存和 CDN 缓存，确保是真实请求的耗时
-      const cacheBuster = (url.includes('?') ? '&' : '?') + 't=' + Date.now();
-      img.src = url + cacheBuster;
+          img.onload = () => {
+            if (isResolved) return;
+            isResolved = true;
+            clearTimeout(imgTimer);
+            const ping = Math.round(performance.now() - imgStart);
+            el.textContent = ping + 'ms (Img)';
+            el.style.color = '#10b981';
+          };
+
+          img.onerror = () => {
+            if (isResolved) return;
+            isResolved = true;
+            clearTimeout(imgTimer);
+            // 这里把具体的错误代码显示出来
+            el.textContent = err.message === 'Failed to fetch' ? '被拦截' : err.message;
+            el.style.color = '#ef4444';
+          };
+          
+          img.src = targetUrl;
+        }
+      }
     }
 
     window.addEventListener('load', () => {
-      // Image 对象不管文件里是什么内容，只要能下载就视为成功。
-      // 如果想更极致稳定，以后可以替换为两张 1x1 像素的 png 图片链接。
       const edgeoneUrl = 'https://www.xiaoyuerblog.de5.net/16e276a105184dba8f73d260f4cdd3e6.txt';
       const cfUrl = 'https://blog.xiaoyuer.us.ci/16e276a105184dba8f73d260f4cdd3e6.txt';
 
-      // 延迟 500ms 执行，避免和网页首屏加载争抢网络带宽，保证测速准确
       setTimeout(() => {
         measureLatency(edgeoneUrl, 'ping-edgeone');
         measureLatency(cfUrl, 'ping-cf');
