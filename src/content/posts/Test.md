@@ -1,7 +1,7 @@
 ---
 title: 博客特殊事件记录
 published: 2026-10-01
-updated: 2026-12-04
+updated: 2026-12-05
 description: 记录博客运行期间遇到的问题、故障、处理、变更
 tags: [博客,运维]
 category: 博客
@@ -16,7 +16,7 @@ draft: false
 > 备用临时域名(托管在edgeone):https://www.free-blog-xiaoyuer.ccwu.cc
 
 > [!CAUTION] 注意
-> **除非您已充分阅读、完全理解并接受[服务政策（暂行版）](./terms-of-service.md)所有条款，否则您无权使用本站服务。您访问、浏览、评论或以其他任何方式使用本站服务，即视为您已阅读并同意受[服务政策（暂行版）](./terms-of-service.md)约束。**
+> **除非您已充分阅读、完全理解并接受[服务政策](./terms-of-service.md)所有条款，否则您无权使用本站服务。您访问、浏览、评论或以其他任何方式使用本站服务，即视为您已阅读并同意受[服务政策](./terms-of-service.md)约束。**
 
 ### 2026/11/29
 打开Live2D 看板娘
