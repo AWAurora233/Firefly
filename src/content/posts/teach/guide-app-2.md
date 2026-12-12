@@ -48,9 +48,19 @@ draft: false
 
 ## 加速站
 
-这里随便列举一个，其它自己在搜索引擎上搜
+这里随便列举一些，其它自行搜索
 
-https://ghproxy.net/
+- https://ghproxy.net
+- https://bgithub.xyz
+- https://kkgithub.com
+- https://gitclone.com
+- https://github.ur1.fun
+- https://moeyy.cn/gh-proxy
+- https://ghp.ci
+- https://gh-proxy.com
+- https://ghproxy.net
+- https://ghproxy.homeboyc.cn
+- http://toolwa.com/github
 
 ## 插件
 
